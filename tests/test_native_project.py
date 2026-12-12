@@ -10,6 +10,21 @@ from build_native import build, read_native
 
 
 class NativeProjectTests(unittest.TestCase):
+    def test_api_version_is_used_by_every_generated_command(self):
+        with tempfile.TemporaryDirectory() as folder:
+            baseline = Path(folder) / 'blank.Loxone'
+            output = Path(folder) / 'generated.Loxone'
+            baseline.write_text('<ControlList><C Type="Document"><C Type="VirtualOutCaption" />'
+                                '<C Type="Program"><C Type="Page" /></C></C></ControlList>', encoding='utf-8')
+            for version in ['1.9', '1.10']:
+                for telemetry in [False, True]:
+                    count = build(baseline, output, telemetry=telemetry, api_version=version)
+                    commands = [c for c in read_native(output).iter('C') if c.get('Type') == 'VirtualOutCmd']
+                    self.assertEqual(len(commands), count)
+                    self.assertTrue(all(c.get('CmdOn') == f'/v{version}/?user=oper' for c in commands))
+            with self.assertRaises(ValueError):
+                build(baseline, output, api_version='1.10/unsafe')
+
     def test_project_credentials_are_not_distributed(self):
         with tempfile.TemporaryDirectory() as folder:
             baseline = Path(folder) / 'blank.Loxone'
@@ -47,6 +62,7 @@ class NativeProjectTests(unittest.TestCase):
         self.assertEqual(len(wired), 1)
         poll = wired[0]
         self.assertEqual(poll.get('CmdOnPost'), '<v>')
+        self.assertEqual(poll.get('CmdOn'), '/v1.10/?user=oper')
         self.assertEqual(poll.get('CmdOnMethod'), '1')
         self.assertEqual(poll.get('NoEmpty'), 'true')
         self.assertEqual(poll.get('Tx'), 'true')

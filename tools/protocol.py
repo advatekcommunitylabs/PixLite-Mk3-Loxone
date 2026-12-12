@@ -4,6 +4,12 @@ import math
 import re
 
 
+def api_path(version='1.10'):
+    if version not in ('1.9', '1.10'):
+        raise ValueError('Choose API 1.9 or 1.10 explicitly')
+    return f'/v{version}/?user=oper'
+
+
 def integer(value, low, high):
     if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
         raise ValueError('Integer outside permitted range')
@@ -90,23 +96,45 @@ def validate_response(body, message):
 
 
 def telemetry(constants, statistics):
-    dev = constants.get('dev') or {}
-    measured = statistics.get('dev') or {}
-    temp = (measured.get('temp') or {}).get('current')
-    temperature = temp if isinstance(temp, (int, float)) and not isinstance(temp, bool) and math.isfinite(temp) else None
+    def obj(value):
+        return value if isinstance(value, dict) else {}
+
+    def number(value, low=None, high=None):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not -1e30 <= value <= 1e30 or not math.isfinite(value):
+            return None
+        return value if (low is None or value >= low) and (high is None or value <= high) else None
+
+    def item(value, index):
+        return value[index] if isinstance(value, list) and index < len(value) else None
+
+    def milli(value):
+        return value / 1000 if type(value) is int and 0 <= value <= 4294967295 else None
+
+    dev = obj(obj(constants).get('dev'))
+    measured = obj(obj(statistics).get('dev'))
+    temperatures = obj(measured.get('temp'))
+    temperature = number(temperatures.get('current'))
     count = dev.get('pwrBanksIn', 0)
     volts = measured.get('bankVolt')
     banks = []
-    if isinstance(count, int) and 0 <= count <= 255:
-        banks = [(volts[i] / 1000 if isinstance(volts, list) and i < len(volts) and isinstance(volts[i], int) and not isinstance(volts[i], bool) and volts[i] >= 0 else None) for i in range(count)]
-    powered = statistics.get('pixPwrOuts') if dev.get('pwrOut') is True else None
+    if type(count) is int and 0 <= count <= 255:
+        banks = [milli(item(volts, i)) for i in range(count)]
+    powered = obj(obj(statistics).get('pixPwrOuts'))
+    voltage_supported = dev.get('pwrPixVolts') if type(dev.get('pwrPixVolts')) is bool else None
     ports = dev.get('pixPorts', 0)
     fuses = []
-    if isinstance(powered, dict) and isinstance(ports, int) and 0 <= ports <= 255:
-        good = powered.get('fuseGood')
-        status = powered.get('stat')
+    if dev.get('pwrOut') is True and type(ports) is int and 0 <= ports <= 255:
         for i in range(ports):
-            fuses.append({'port': i + 1, 'good': good[i] if isinstance(good, list) and i < len(good) and type(good[i]) is bool else None,
-                          'status': status[i] if isinstance(status, list) and i < len(status) and status[i] in ('Good', 'Inactv', 'OvrCur', 'FuseBlwn') else None})
-    return {'temperature_c': temperature, 'bank_voltages_v': banks, 'fuses': fuses,
+            active = item(powered.get('fuseGood'), i)
+            active = active if type(active) is bool else None
+            status = item(powered.get('stat'), i)
+            fuses.append({'port': i + 1, 'good': active, 'output_active': active,
+                          'status': status if status in ('Good', 'Inactv', 'OvrCur') else None,
+                          'current_a': milli(item(powered.get('current'), i)),
+                          'voltage_v': milli(item(powered.get('voltage'), i)) if voltage_supported is True else None})
+    return {'temperature_c': temperature, 'cpu_temperature_c': temperature,
+            'cpu_temperature_min_c': number(temperatures.get('min')),
+            'cpu_temperature_max_c': number(temperatures.get('max')),
+            'cpu_usage_percent': number(measured.get('cpu'), 0, 100),
+            'bank_voltages_v': banks, 'fuses': fuses, 'port_voltage_supported': voltage_supported,
             'power_telemetry_supported': dev.get('pwrOut') is True, 'validity': 'fresh response only; caller must expire after communication loss'}

@@ -6,7 +6,7 @@
 
 
 char px_file[80]="/user/pixlite-telemetry.json";
-char px_buffer[PX_BYTES], px_message[512], px_mac[13], px_info[1024], px_fuses[2048], px_piece[96];
+char px_buffer[PX_BYTES], px_message[512], px_mac[13], px_info[1024], px_fuses[4096], px_piece[96];
 int px_ident=1, px_pending=0, px_phase=0, px_valid=0, px_enabled=0;
 unsigned int px_sent=0, px_received=0, px_last=0, px_ttl=35;
 
@@ -24,13 +24,23 @@ void px_unavailable(char *why) {
     px_valid=0; px_clear(); setoutput(0,0); setoutput(1,-9999); setoutput(2,0);
     for (i=0;i<PX_BANKS;i++) setoutput(i+3,-9999);
     setoutput(11,0); setoutput(12,-1);
-    setoutputtext(1,why); setoutputtext(2,"Fuse status unavailable");
+    setoutputtext(1,why); setoutputtext(2,"Powered-output telemetry unavailable");
 }
 void px_publish() {
     int i, mask=0;
     setoutput(0,1); setoutput(1,px_temp_valid ? px_temp : -9999); setoutput(2,px_temp_valid);
-    sprintf(px_info,"Temperature: %s",px_temp_valid ? "" : "unavailable");
+    sprintf(px_info,"CPU temperature: %s",px_temp_valid ? "" : "unavailable");
     if (px_temp_valid) { sprintf(px_piece,"%.2f C",px_temp); strcat(px_info,px_piece); }
+    strcat(px_info,"; Minimum: ");
+    if (px_temp_min_valid) sprintf(px_piece,"%.2f C",px_temp_min);
+    else strcpy(px_piece,"unavailable");
+    strcat(px_info,px_piece); strcat(px_info,"; Maximum: ");
+    if (px_temp_max_valid) sprintf(px_piece,"%.2f C",px_temp_max);
+    else strcpy(px_piece,"unavailable");
+    strcat(px_info,px_piece); strcat(px_info,"; CPU usage: ");
+    if (px_cpu_valid) sprintf(px_piece,"%.2f%%",px_cpu);
+    else strcpy(px_piece,"unavailable");
+    strcat(px_info,px_piece);
     for (i=0;i<PX_BANKS;i++) {
         setoutput(i+3,px_bank_valid[i] ? px_volts[i] : -9999);
         if (px_bank_valid[i]) mask=mask+(1<<i);
@@ -43,15 +53,20 @@ void px_publish() {
     }
     setoutput(11,mask); setoutput(12,px_power ? px_ports : 0);
     if (!px_banks) strcat(px_info,"; Bank voltage: unsupported");
-    strcpy(px_fuses,px_power ? "" : "Powered-output fuse telemetry: unsupported");
+    strcpy(px_fuses,px_power ? "" : "Powered-output telemetry: unsupported");
     if (px_power) for (i=0;i<px_ports;i++) {
-        sprintf(px_piece,"%s%d:%s/",i ? "; " : "Port ",i+1,px_good[i]<0 ? "unknown" : (px_good[i] ? "fuse good" : "fuse not good"));
+        sprintf(px_piece,"%sPort %d: output %s, ",i ? "; " : "",i+1,px_good[i]<0 ? "unavailable" : (px_good[i] ? "active" : "inactive"));
         strcat(px_fuses,px_piece);
-        if (px_state[i]==0) strcat(px_fuses,"Good");
-        else if (px_state[i]==1) strcat(px_fuses,"Inactive");
-        else if (px_state[i]==2) strcat(px_fuses,"Overcurrent");
-        else if (px_state[i]==3) strcat(px_fuses,"Fuse blown");
-        else strcat(px_fuses,"unknown");
+        if (px_state[i]==0) strcat(px_fuses,"power active");
+        else if (px_state[i]==1) strcat(px_fuses,"no bank power");
+        else if (px_state[i]==2) strcat(px_fuses,"overcurrent, output removed");
+        else strcat(px_fuses,"power state unavailable");
+        if (px_current_valid[i]) sprintf(px_piece,", current %.3f A",px_amps[i]);
+        else strcpy(px_piece,", current unavailable");
+        strcat(px_fuses,px_piece);
+        if (px_voltage_valid[i]) sprintf(px_piece,", voltage %.3f V",px_output_volts[i]);
+        else strcpy(px_piece,px_output_voltage==0 ? ", voltage unsupported" : ", voltage unavailable");
+        strcat(px_fuses,px_piece);
     }
     setoutputtext(1,px_info); setoutputtext(2,px_fuses);
 }
@@ -70,7 +85,7 @@ void px_send(int phase, unsigned int now) {
     px_ident++; if (px_ident>16000000) px_ident=1;
     if (px_ident==old) { px_ident++; if (px_ident>16000000) px_ident=1; }
     if (phase==1) sprintf(px_message,"{\"req\":\"constantRead\",\"id\":%d,\"params\":{\"path\":[\"dev\"]}}",px_ident);
-    else sprintf(px_message,"{\"req\":\"statisticRead\",\"id\":%d,\"params\":{\"path\":[\"dev.temp.current\",\"dev.bankVolt\",\"pixPwrOuts\"]}}",px_ident);
+    else sprintf(px_message,"{\"req\":\"statisticRead\",\"id\":%d,\"params\":{\"path\":[\"dev.temp\",\"dev.cpu\",\"dev.bankVolt\",\"pixPwrOuts\"]}}",px_ident);
     px_pending=1; px_phase=phase; px_sent=now;
     setoutputtext(0,px_message);
 }

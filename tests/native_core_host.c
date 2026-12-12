@@ -23,5 +23,9 @@ int main(int argc, char **argv) {
     if (px_power) for (i=0;i<px_ports;i++) printf("%s%d",i ? "," : "",px_good[i]);
     printf("],\"fuse_state\":[");
     if (px_power) for (i=0;i<px_ports;i++) printf("%s%d",i ? "," : "",px_state[i]);
+    printf("],\"temp_min_valid\":%d,\"temp_min\":%.6f,\"temp_max_valid\":%d,\"temp_max\":%.6f,\"cpu_valid\":%d,\"cpu_usage\":%.6f,\"port_voltage_supported\":%d,\"port_current_a\":[",px_temp_min_valid,px_temp_min,px_temp_max_valid,px_temp_max,px_cpu_valid,px_cpu,px_output_voltage);
+    if (px_power) for (i=0;i<px_ports;i++) { if (i) printf(","); if (px_current_valid[i]) printf("%.6f",px_amps[i]); else printf("null"); }
+    printf("],\"port_voltage_v\":[");
+    if (px_power) for (i=0;i<px_ports;i++) { if (i) printf(","); if (px_voltage_valid[i]) printf("%.6f",px_output_volts[i]); else printf("null"); }
     printf("]}\n"); return 0;
 }

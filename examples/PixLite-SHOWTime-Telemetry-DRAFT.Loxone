@@ -647,217 +647,217 @@
 			<C Type="VirtualOutCaption" V="178" U="21862f0c-01d5-43c8-ffffea60f9aebef7" Title="Virtual Outputs" WF="16384">
 				<C Type="VirtualOut" IName="VQ1" V="178" U="1a4e4c0d-d124-4211-a3c7dff888043501" Title="PixLite Mk3 HTTP(S) experimental" WF="16384" Address="https://127.0.0.1:4443" CloseAfterSend="true">
 					<IoData></IoData>
-					<C Type="VirtualOutCmd" IName="VQC1" V="178" U="b44508f5-b823-4a04-8cdbe7de6fb580c9" Title="Live" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modeLive&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC1" V="178" U="b44508f5-b823-4a04-8cdbe7de6fb580c9" Title="Live" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modeLive&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="df00c502-322e-4cb0-a079a0d224781cf9"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC2" V="178" U="de23560a-eb48-4228-88c2b7d5b3cef3a9" Title="Blank" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Blank&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC2" V="178" U="de23560a-eb48-4228-88c2b7d5b3cef3a9" Title="Blank" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Blank&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="5d1d0612-b49b-41d4-9b1ee63e8428e503"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC3" V="178" U="f9cec24d-6ccd-42b4-be726c9b610bed2e" Title="Freeze" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Freeze&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC3" V="178" U="f9cec24d-6ccd-42b4-be726c9b610bed2e" Title="Freeze" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Freeze&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="9b04727c-b503-472f-b42ef395c812cfd3"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC4" V="178" U="6670282a-4e9d-4c0e-8dcd81f3bee53f37" Title="Stop transient mode" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modeCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Stop&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC4" V="178" U="6670282a-4e9d-4c0e-8dcd81f3bee53f37" Title="Stop transient mode" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modeCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Stop&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="b2f50db6-62ab-4880-9bd7775fe9eeb030"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC5" V="178" U="069064a8-603b-4c1e-a154732368a056cc" Title="Recall scene" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;File&quot;,&quot;file&quot;:&quot;Example.scn&quot;,&quot;cnt&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC5" V="178" U="069064a8-603b-4c1e-a154732368a056cc" Title="Recall scene" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;File&quot;,&quot;file&quot;:&quot;Example.scn&quot;,&quot;cnt&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="01ec184d-d87e-424d-b66f417c2e2f4cb4"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC6" V="178" U="8b4c5780-d9c7-42f5-be11ce86044929b1" Title="Recall playlist" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;File&quot;,&quot;file&quot;:&quot;Example.pl&quot;,&quot;cnt&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC6" V="178" U="8b4c5780-d9c7-42f5-be11ce86044929b1" Title="Recall playlist" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;File&quot;,&quot;file&quot;:&quot;Example.pl&quot;,&quot;cnt&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="7fea5cb8-1690-471d-ba6b0d4c4f964045"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC7" V="178" U="fe16a2da-8b34-45a1-bae1d9349b4ae464" Title="Play" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Play&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC7" V="178" U="fe16a2da-8b34-45a1-bae1d9349b4ae464" Title="Play" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Play&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="75353325-00be-4487-b03a4a0daa262c9f"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC8" V="178" U="38faec34-cd57-41bf-91fa9602006f96ce" Title="Pause" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Paus&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC8" V="178" U="38faec34-cd57-41bf-91fa9602006f96ce" Title="Pause" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Paus&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="8ad73da7-be70-4847-896eb46e46cdcbb8"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC9" V="178" U="c4df4eb3-1eac-4517-83482470aa3b1285" Title="Pause toggle" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;PausTog&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC9" V="178" U="c4df4eb3-1eac-4517-83482470aa3b1285" Title="Pause toggle" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;PausTog&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="6c49a1ba-f4b0-4709-8b4ed3abf121509b"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC10" V="178" U="02d59806-60c0-4e68-8830379cc9083cc4" Title="Restart item" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Rst&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC10" V="178" U="02d59806-60c0-4e68-8830379cc9083cc4" Title="Restart item" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Rst&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="cb6ced91-49dd-4b4f-9fa60b3bafd13bbf"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC11" V="178" U="3a5f57f7-fb54-4175-9286f3dc01e6895b" Title="Previous item" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Prv&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC11" V="178" U="3a5f57f7-fb54-4175-9286f3dc01e6895b" Title="Previous item" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Prv&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="072fa74c-d41f-4dd6-83344f5562f0994a"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC12" V="178" U="7115e703-0efa-4636-886015f007832c4f" Title="Next item" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Nxt&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC12" V="178" U="7115e703-0efa-4636-886015f007832c4f" Title="Next item" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Nxt&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="91093bcc-b043-4d5b-8f7881270f5a9ab4"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC13" V="178" U="8a4306dc-e231-434b-90894dbbfaa45261" Title="Previous recording" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;PrvRec&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC13" V="178" U="8a4306dc-e231-434b-90894dbbfaa45261" Title="Previous recording" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;PrvRec&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="0629cbdd-5bbd-4fa9-ab2164f3658212c4"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC14" V="178" U="3d471999-21d7-4609-984480f3a7d2b95e" Title="Next recording" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;NxtRec&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC14" V="178" U="3d471999-21d7-4609-984480f3a7d2b95e" Title="Next recording" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;playbackCtrl&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;NxtRec&quot;}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="cfa9c3db-2f76-49c9-b7e3418634c93a9d"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC15" V="178" U="6809cf54-09b3-4cfa-82c08dc6db7596f3" Title="Pix intensity 0 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:0,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC15" V="178" U="6809cf54-09b3-4cfa-82c08dc6db7596f3" Title="Pix intensity 0 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:0,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="baed4389-d593-449a-91f1fcde8d82faba"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC16" V="178" U="a73728a7-611f-4fdf-94318471d49e8bd8" Title="Pix intensity 10 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:26,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC16" V="178" U="a73728a7-611f-4fdf-94318471d49e8bd8" Title="Pix intensity 10 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:26,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="3da0a799-bcbb-4630-b5327792771f7ede"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC17" V="178" U="ba253168-c95c-4c9f-af4374e69225407e" Title="Pix intensity 25 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:64,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC17" V="178" U="ba253168-c95c-4c9f-af4374e69225407e" Title="Pix intensity 25 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:64,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="16136c99-fa2b-4ebb-9385107002734142"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC18" V="178" U="864fdd4e-c05c-4867-836f8e02872b49cd" Title="Pix intensity 50 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:128,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC18" V="178" U="864fdd4e-c05c-4867-836f8e02872b49cd" Title="Pix intensity 50 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:128,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="37e20a7e-be87-4ec3-8046c8e41262768a"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC19" V="178" U="98f946f7-8274-444e-954fbc161e63df41" Title="Pix intensity 75 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:191,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC19" V="178" U="98f946f7-8274-444e-954fbc161e63df41" Title="Pix intensity 75 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:191,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="9e20b268-9637-4505-8f151c83ef32bca2"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC20" V="178" U="41676c22-717f-4d4e-95dd9b43e978663c" Title="Pix intensity 100 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:255,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC20" V="178" U="41676c22-717f-4d4e-95dd9b43e978663c" Title="Pix intensity 100 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Pix&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:255,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="ac087ff2-9b22-4733-8b2d4bde74ec1fc2"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC21" V="178" U="ff1626b4-e943-41d6-8c1829476ee39e29" Title="Aux:1 intensity 0 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:0,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC21" V="178" U="ff1626b4-e943-41d6-8c1829476ee39e29" Title="Aux:1 intensity 0 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:0,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="80de8435-d751-44c0-bd7cbebddab9b1c4"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC22" V="178" U="ab6a0c6c-57f8-43a0-a1c73a266d54be01" Title="Aux:1 intensity 10 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:26,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC22" V="178" U="ab6a0c6c-57f8-43a0-a1c73a266d54be01" Title="Aux:1 intensity 10 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:26,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="d1829ab8-d371-46ca-93c176f927084a5a"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC23" V="178" U="932617c6-632b-4d47-9ed39345ce93c2a6" Title="Aux:1 intensity 25 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:64,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC23" V="178" U="932617c6-632b-4d47-9ed39345ce93c2a6" Title="Aux:1 intensity 25 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:64,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="a739fde1-694d-4b4b-a16aa14ac5f4f8c1"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC24" V="178" U="59fdd72a-16af-4341-a57eb21fbd9084a6" Title="Aux:1 intensity 50 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:128,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC24" V="178" U="59fdd72a-16af-4341-a57eb21fbd9084a6" Title="Aux:1 intensity 50 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:128,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="7d5c1dc4-2b23-4e05-9de7b9c4ecda643b"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC25" V="178" U="a2c33c5a-5600-4011-aaec765e2414dbda" Title="Aux:1 intensity 75 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:191,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC25" V="178" U="a2c33c5a-5600-4011-aaec765e2414dbda" Title="Aux:1 intensity 75 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:191,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="b4bfc611-ffd8-4a3f-ab7e8a679fe2ca4f"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC26" V="178" U="68a598d9-27b7-45c4-8d4f73c089ff1e97" Title="Aux:1 intensity 100 percent" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:255,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC26" V="178" U="68a598d9-27b7-45c4-8d4f73c089ff1e97" Title="Aux:1 intensity 100 percent" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;progInt&quot;,&quot;params&quot;:{&quot;item&quot;:[{&quot;out&quot;:&quot;Aux:1&quot;,&quot;op&quot;:&quot;Set&quot;,&quot;fc&quot;:255,&quot;durMs&quot;:0}]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="7685548a-91b3-41e8-b3894a44f39e6b14"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC27" V="178" U="09624e72-dc38-4b72-aa525a2ea6d3e735" Title="Palette 1" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,0,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC27" V="178" U="09624e72-dc38-4b72-aa525a2ea6d3e735" Title="Palette 1" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,0,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="c2acd7e9-864e-4fac-a327a1e258d73a89"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC28" V="178" U="b265923f-21e5-46a5-96e0e394657c782e" Title="Palette 2" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,128,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC28" V="178" U="b265923f-21e5-46a5-96e0e394657c782e" Title="Palette 2" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,128,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="e0e257df-6764-41b2-9f2267295e31df46"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC29" V="178" U="2b32a939-cdc3-4f8b-a3b8c78968b5eff5" Title="Palette 3" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,255,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC29" V="178" U="2b32a939-cdc3-4f8b-a3b8c78968b5eff5" Title="Palette 3" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,255,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="a538e2ea-5912-49b8-ad3de54ceee9e8de"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC30" V="178" U="259bb0b1-7948-400c-b45d06753e710606" Title="Palette 4" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,255,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC30" V="178" U="259bb0b1-7948-400c-b45d06753e710606" Title="Palette 4" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,255,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="d081a7cf-fc0f-4449-a0d385b916f4e9fd"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC31" V="178" U="7a135245-b091-4c39-b9acb8f175a5b8df" Title="Palette 5" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,255,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC31" V="178" U="7a135245-b091-4c39-b9acb8f175a5b8df" Title="Palette 5" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,255,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="8ca4fcb5-2903-480d-b47314b66418be77"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC32" V="178" U="ecc6c8e0-1bf5-465f-9fa374b3a523ef79" Title="Palette 6" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,0,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC32" V="178" U="ecc6c8e0-1bf5-465f-9fa374b3a523ef79" Title="Palette 6" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,0,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="30746ca8-70d8-4117-84c655ddaaf24819"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC33" V="178" U="0dcb5b21-a8d1-409f-af0a7ec2e31f1b64" Title="Palette 7" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[128,0,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC33" V="178" U="0dcb5b21-a8d1-409f-af0a7ec2e31f1b64" Title="Palette 7" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[128,0,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="adfeb940-9dc4-4c57-a08eae160525cdfd"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC34" V="178" U="2bf696ba-3dc1-4600-9d04373b90b6b69d" Title="Palette 8" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,0,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC34" V="178" U="2bf696ba-3dc1-4600-9d04373b90b6b69d" Title="Palette 8" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,0,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="52bdccd4-0671-416c-8939f1b093f176f8"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC35" V="178" U="e8c3adca-d688-41d9-bd0a8b1e64862417" Title="Palette 9" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,255,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC35" V="178" U="e8c3adca-d688-41d9-bd0a8b1e64862417" Title="Palette 9" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,255,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="742b55ae-2dc9-4d44-8dcb553ba6d5cdac"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC36" V="178" U="4d03ffdd-02f0-4e8b-aa37b3313f2c304f" Title="Palette 10" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,240,200],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC36" V="178" U="4d03ffdd-02f0-4e8b-aa37b3313f2c304f" Title="Palette 10" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[255,240,200],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="8e6691db-e7c7-4c98-aac8e73448b17157"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC37" V="178" U="157dbd64-5e1f-463a-b99b9a16992637d9" Title="Palette 11" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[235,245,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC37" V="178" U="157dbd64-5e1f-463a-b99b9a16992637d9" Title="Palette 11" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[235,245,255],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="6a1a9602-f045-468b-8ccd9a9c094f0dc4"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC38" V="178" U="6641b573-e41a-424f-8ea52307085e1ea3" Title="Palette 12" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,0,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC38" V="178" U="6641b573-e41a-424f-8ea52307085e1ea3" Title="Palette 12" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;modePlayback&quot;,&quot;params&quot;:{&quot;op&quot;:&quot;Color&quot;,&quot;color&quot;:[0,0,0],&quot;colorRes&quot;:&quot;8Bit&quot;,&quot;durMs&quot;:0,&quot;fadeMs&quot;:0}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="e4f0931e-e807-449e-8c63e6f7e04626da"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC39" V="178" U="ba3939e2-87b7-4250-8bb6c2fb6cd23fc9" Title="Read status" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;statusRead&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC39" V="178" U="ba3939e2-87b7-4250-8bb6c2fb6cd23fc9" Title="Read status" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;statusRead&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="5ee392f3-6a4a-40a4-af139573cfd00ce0"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC40" V="178" U="79860a28-c066-4276-a5142beceb046365" Title="Read capabilities" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;constantRead&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC40" V="178" U="79860a28-c066-4276-a5142beceb046365" Title="Read capabilities" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;constantRead&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="3b2de3af-8a49-469b-932e4cd7c78879a2"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC41" V="178" U="411200a7-9df9-4acc-a4ef6381956ab5ee" Title="Read telemetry" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;statisticRead&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC41" V="178" U="411200a7-9df9-4acc-a4ef6381956ab5ee" Title="Read telemetry" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;statisticRead&quot;}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="c32bdf4f-82cc-417b-badebd4e3bc82e4f"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC42" V="178" U="626d11b4-2de2-449e-a6ca471dd2f83f51" Title="Read visible catalogue data" Nio="1" WF="16384" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;fileList&quot;,&quot;params&quot;:{&quot;pattern&quot;:[&quot;*.scn&quot;,&quot;*.pl&quot;]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
+					<C Type="VirtualOutCmd" IName="VQC42" V="178" U="626d11b4-2de2-449e-a6ca471dd2f83f51" Title="Read visible catalogue data" Nio="1" WF="16384" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="{&quot;req&quot;:&quot;fileList&quot;,&quot;params&quot;:{&quot;pattern&quot;:[&quot;*.scn&quot;,&quot;*.pl&quot;]}}" CmdOnMethod="1" SourceValHigh="1" DestValHigh="1" Tx="false">
 						<Co K="I" U="462bb293-17ce-49bd-a2a79164c6d7b2f0"/>
 						<IoData St="2"/>
 						<Display Unit="&lt;v&gt;" StateOnly="true"/>
 					</C>
-					<C Type="VirtualOutCmd" IName="VQC43" V="178" U="8044c789-2cdf-473f-ab9d009b7b8316d8" Title="Telemetry JSON POST, read-only" Cl="238,238,238" Nio="1" WF="16400" Analog="true" NoEmpty="true" CmdOn="/v1.10/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="&lt;v&gt;" CmdOnMethod="1" CmdAnswer="/user/pixlite-telemetry.json" SourceValHigh="1" DestValHigh="1" Tx="true">
+					<C Type="VirtualOutCmd" IName="VQC43" V="178" U="8044c789-2cdf-473f-ab9d009b7b8316d8" Title="Telemetry JSON POST, read-only" Cl="238,238,238" Nio="1" WF="16400" Analog="true" NoEmpty="true" CmdOn="/v1.9/?user=oper" CmdOnHTTP="Content-Type: application/json" CmdOnPost="&lt;v&gt;" CmdOnMethod="1" CmdAnswer="/user/pixlite-telemetry.json" SourceValHigh="1" DestValHigh="1" Tx="true">
 						<Co K="I" Nc="1" U="57e0bae2-798f-4ce8-b7eae7821b386f3b">
 							<In Input="e438ccbc-a040-439d-af334a48edc51412"/>
 						</Co>
@@ -1334,12 +1334,9 @@
 char *px_json;
 int px_pos, px_len, px_count;
 int px_start[PX_TOKENS], px_end[PX_TOKENS], px_next[PX_TOKENS], px_type[PX_TOKENS];
-int px_ports, px_banks, px_power, px_output_voltage, px_temp_valid;
-int px_temp_min_valid, px_temp_max_valid, px_cpu_valid;
-float px_temp, px_temp_min, px_temp_max, px_cpu, px_volts[PX_BANKS];
-float px_amps[PX_PORTS], px_output_volts[PX_PORTS];
+int px_ports, px_banks, px_power, px_temp_valid;
+float px_temp, px_volts[PX_BANKS];
 int px_bank_valid[PX_BANKS], px_good[PX_PORTS], px_state[PX_PORTS];
-int px_current_valid[PX_PORTS], px_voltage_valid[PX_PORTS];
 
 void px_space() {
     while (px_pos &lt; px_len &amp;&amp; (px_json[px_pos]==' ' || px_json[px_pos]=='\r' || px_json[px_pos]=='\n' || px_json[px_pos]=='\t')) px_pos++;
@@ -1462,17 +1459,6 @@ int px_number(int t, float *value) {
     memcpy(number,px_json+px_start[t],n); number[n]=0; *value=(float)atof(number);
     return *value==*value &amp;&amp; *value&gt;=-1.0e30 &amp;&amp; *value&lt;=1.0e30;
 }
-int px_milli(int t, float *value) {
-    unsigned int raw=0;
-    int p, digit;
-    if (t&lt;0 || px_type[t]!='N') return 0;
-    for (p=px_start[t];p&lt;px_end[t];p++) {
-        digit=px_json[p]-'0';
-        if (digit&lt;0 || digit&gt;9 || raw&gt;429496729 || (raw==429496729 &amp;&amp; digit&gt;5)) return 0;
-        raw=raw*10+digit;
-    }
-    *value=(float)(raw/1000.0); return 1;
-}
 int px_reply(char *text, char *method, int ident) {
     int t;
     if (!px_parse(text)) return -1;
@@ -1482,17 +1468,13 @@ int px_reply(char *text, char *method, int ident) {
 }
 void px_clear() {
     int i;
-    px_temp=0; px_temp_valid=0; px_temp_min=0; px_temp_min_valid=0;
-    px_temp_max=0; px_temp_max_valid=0; px_cpu=0; px_cpu_valid=0;
+    px_temp=0; px_temp_valid=0;
     for (i=0;i&lt;PX_BANKS;i++) { px_volts[i]=0; px_bank_valid[i]=0; }
-    for (i=0;i&lt;PX_PORTS;i++) {
-        px_good[i]=-1; px_state[i]=-1; px_amps[i]=0; px_output_volts[i]=0;
-        px_current_valid[i]=0; px_voltage_valid[i]=0;
-    }
+    for (i=0;i&lt;PX_PORTS;i++) { px_good[i]=-1; px_state[i]=-1; }
 }
 int px_capabilities(char *text, int ident, char *mac) {
-    int r, d, p, m, ports, banks, voltage;
-    px_ports=0; px_banks=0; px_power=0; px_output_voltage=-1; px_clear();
+    int r, d, p, m, ports, banks;
+    px_ports=0; px_banks=0; px_power=0; px_clear();
     r=px_reply(text,&quot;constantRead&quot;,ident);
     d=px_key(px_key(r,&quot;constant&quot;),&quot;dev&quot;);
     m=px_key(d,&quot;macAddr&quot;);
@@ -1501,25 +1483,18 @@ int px_capabilities(char *text, int ident, char *mac) {
     banks=px_integer(px_key(d,&quot;pwrBanksIn&quot;),PX_BANKS);
     p=px_key(d,&quot;pwrOut&quot;);
     if (ports&lt;1 || banks&lt;0 || p&lt;0 || (px_type[p]!='t' &amp;&amp; px_type[p]!='f')) return 0;
-    voltage=px_key(d,&quot;pwrPixVolts&quot;);
-    if (voltage&gt;=0) {
-        if (px_type[voltage]!='t' &amp;&amp; px_type[voltage]!='f') return 0;
-        px_output_voltage=px_type[voltage]=='t';
-    }
     px_ports=ports; px_banks=banks; px_power=px_type[p]=='t'; return 1;
 }
 int px_statistics(char *text, int ident) {
-    int r, s, d, a, p, i, t; float f;
+    int r, s, d, a, p, i, t, value; float f;
     px_clear(); r=px_reply(text,&quot;statisticRead&quot;,ident);
     s=px_key(r,&quot;statistic&quot;); if (s&lt;0 || px_type[s]!='{') return 0;
     d=px_key(s,&quot;dev&quot;);
     if (px_number(px_key(px_key(d,&quot;temp&quot;),&quot;current&quot;),&amp;f)) { px_temp=f; px_temp_valid=1; }
-    if (px_number(px_key(px_key(d,&quot;temp&quot;),&quot;min&quot;),&amp;f)) { px_temp_min=f; px_temp_min_valid=1; }
-    if (px_number(px_key(px_key(d,&quot;temp&quot;),&quot;max&quot;),&amp;f)) { px_temp_max=f; px_temp_max_valid=1; }
-    if (px_number(px_key(d,&quot;cpu&quot;),&amp;f) &amp;&amp; f&gt;=0 &amp;&amp; f&lt;=100) { px_cpu=f; px_cpu_valid=1; }
     a=px_key(d,&quot;bankVolt&quot;);
     for (i=0;i&lt;px_banks;i++) {
-        if (px_milli(px_at(a,i),&amp;f)) { px_volts[i]=f; px_bank_valid[i]=1; }
+        value=px_integer(px_at(a,i),2147483647);
+        if (value&gt;=0) { px_volts[i]=(float)(value/1000.0); px_bank_valid[i]=1; }
     }
     p=px_key(s,&quot;pixPwrOuts&quot;);
     if (px_power) for (i=0;i&lt;px_ports;i++) {
@@ -1530,10 +1505,7 @@ int px_statistics(char *text, int ident) {
             if (px_equal(t,&quot;Good&quot;)) px_state[i]=0;
             if (px_equal(t,&quot;Inactv&quot;)) px_state[i]=1;
             if (px_equal(t,&quot;OvrCur&quot;)) px_state[i]=2;
-        }
-        if (px_milli(px_at(px_key(p,&quot;current&quot;),i),&amp;f)) { px_amps[i]=f; px_current_valid[i]=1; }
-        if (px_output_voltage==1) {
-            if (px_milli(px_at(px_key(p,&quot;voltage&quot;),i),&amp;f)) { px_output_volts[i]=f; px_voltage_valid[i]=1; }
+            if (px_equal(t,&quot;FuseBlwn&quot;)) px_state[i]=3;
         }
     }
     return 1;
@@ -1547,7 +1519,7 @@ int px_statistics(char *text, int ident) {
 
 
 char px_file[80]=&quot;/user/pixlite-telemetry.json&quot;;
-char px_buffer[PX_BYTES], px_message[512], px_mac[13], px_info[1024], px_fuses[4096], px_piece[96];
+char px_buffer[PX_BYTES], px_message[512], px_mac[13], px_info[1024], px_fuses[2048], px_piece[96];
 int px_ident=1, px_pending=0, px_phase=0, px_valid=0, px_enabled=0;
 unsigned int px_sent=0, px_received=0, px_last=0, px_ttl=35;
 
@@ -1565,23 +1537,13 @@ void px_unavailable(char *why) {
     px_valid=0; px_clear(); setoutput(0,0); setoutput(1,-9999); setoutput(2,0);
     for (i=0;i&lt;PX_BANKS;i++) setoutput(i+3,-9999);
     setoutput(11,0); setoutput(12,-1);
-    setoutputtext(1,why); setoutputtext(2,&quot;Powered-output telemetry unavailable&quot;);
+    setoutputtext(1,why); setoutputtext(2,&quot;Fuse status unavailable&quot;);
 }
 void px_publish() {
     int i, mask=0;
     setoutput(0,1); setoutput(1,px_temp_valid ? px_temp : -9999); setoutput(2,px_temp_valid);
-    sprintf(px_info,&quot;CPU temperature: %s&quot;,px_temp_valid ? &quot;&quot; : &quot;unavailable&quot;);
+    sprintf(px_info,&quot;Temperature: %s&quot;,px_temp_valid ? &quot;&quot; : &quot;unavailable&quot;);
     if (px_temp_valid) { sprintf(px_piece,&quot;%.2f C&quot;,px_temp); strcat(px_info,px_piece); }
-    strcat(px_info,&quot;; Minimum: &quot;);
-    if (px_temp_min_valid) sprintf(px_piece,&quot;%.2f C&quot;,px_temp_min);
-    else strcpy(px_piece,&quot;unavailable&quot;);
-    strcat(px_info,px_piece); strcat(px_info,&quot;; Maximum: &quot;);
-    if (px_temp_max_valid) sprintf(px_piece,&quot;%.2f C&quot;,px_temp_max);
-    else strcpy(px_piece,&quot;unavailable&quot;);
-    strcat(px_info,px_piece); strcat(px_info,&quot;; CPU usage: &quot;);
-    if (px_cpu_valid) sprintf(px_piece,&quot;%.2f%%&quot;,px_cpu);
-    else strcpy(px_piece,&quot;unavailable&quot;);
-    strcat(px_info,px_piece);
     for (i=0;i&lt;PX_BANKS;i++) {
         setoutput(i+3,px_bank_valid[i] ? px_volts[i] : -9999);
         if (px_bank_valid[i]) mask=mask+(1&lt;&lt;i);
@@ -1594,20 +1556,15 @@ void px_publish() {
     }
     setoutput(11,mask); setoutput(12,px_power ? px_ports : 0);
     if (!px_banks) strcat(px_info,&quot;; Bank voltage: unsupported&quot;);
-    strcpy(px_fuses,px_power ? &quot;&quot; : &quot;Powered-output telemetry: unsupported&quot;);
+    strcpy(px_fuses,px_power ? &quot;&quot; : &quot;Powered-output fuse telemetry: unsupported&quot;);
     if (px_power) for (i=0;i&lt;px_ports;i++) {
-        sprintf(px_piece,&quot;%sPort %d: output %s, &quot;,i ? &quot;; &quot; : &quot;&quot;,i+1,px_good[i]&lt;0 ? &quot;unavailable&quot; : (px_good[i] ? &quot;active&quot; : &quot;inactive&quot;));
+        sprintf(px_piece,&quot;%s%d:%s/&quot;,i ? &quot;; &quot; : &quot;Port &quot;,i+1,px_good[i]&lt;0 ? &quot;unknown&quot; : (px_good[i] ? &quot;fuse good&quot; : &quot;fuse not good&quot;));
         strcat(px_fuses,px_piece);
-        if (px_state[i]==0) strcat(px_fuses,&quot;power active&quot;);
-        else if (px_state[i]==1) strcat(px_fuses,&quot;no bank power&quot;);
-        else if (px_state[i]==2) strcat(px_fuses,&quot;overcurrent, output removed&quot;);
-        else strcat(px_fuses,&quot;power state unavailable&quot;);
-        if (px_current_valid[i]) sprintf(px_piece,&quot;, current %.3f A&quot;,px_amps[i]);
-        else strcpy(px_piece,&quot;, current unavailable&quot;);
-        strcat(px_fuses,px_piece);
-        if (px_voltage_valid[i]) sprintf(px_piece,&quot;, voltage %.3f V&quot;,px_output_volts[i]);
-        else strcpy(px_piece,px_output_voltage==0 ? &quot;, voltage unsupported&quot; : &quot;, voltage unavailable&quot;);
-        strcat(px_fuses,px_piece);
+        if (px_state[i]==0) strcat(px_fuses,&quot;Good&quot;);
+        else if (px_state[i]==1) strcat(px_fuses,&quot;Inactive&quot;);
+        else if (px_state[i]==2) strcat(px_fuses,&quot;Overcurrent&quot;);
+        else if (px_state[i]==3) strcat(px_fuses,&quot;Fuse blown&quot;);
+        else strcat(px_fuses,&quot;unknown&quot;);
     }
     setoutputtext(1,px_info); setoutputtext(2,px_fuses);
 }
@@ -1626,7 +1583,7 @@ void px_send(int phase, unsigned int now) {
     px_ident++; if (px_ident&gt;16000000) px_ident=1;
     if (px_ident==old) { px_ident++; if (px_ident&gt;16000000) px_ident=1; }
     if (phase==1) sprintf(px_message,&quot;{\&quot;req\&quot;:\&quot;constantRead\&quot;,\&quot;id\&quot;:%d,\&quot;params\&quot;:{\&quot;path\&quot;:[\&quot;dev\&quot;]}}&quot;,px_ident);
-    else sprintf(px_message,&quot;{\&quot;req\&quot;:\&quot;statisticRead\&quot;,\&quot;id\&quot;:%d,\&quot;params\&quot;:{\&quot;path\&quot;:[\&quot;dev.temp\&quot;,\&quot;dev.cpu\&quot;,\&quot;dev.bankVolt\&quot;,\&quot;pixPwrOuts\&quot;]}}&quot;,px_ident);
+    else sprintf(px_message,&quot;{\&quot;req\&quot;:\&quot;statisticRead\&quot;,\&quot;id\&quot;:%d,\&quot;params\&quot;:{\&quot;path\&quot;:[\&quot;dev.temp.current\&quot;,\&quot;dev.bankVolt\&quot;,\&quot;pixPwrOuts\&quot;]}}&quot;,px_ident);
     px_pending=1; px_phase=phase; px_sent=now;
     setoutputtext(0,px_message);
 }

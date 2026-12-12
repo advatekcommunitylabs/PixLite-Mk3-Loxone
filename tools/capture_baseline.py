@@ -5,7 +5,7 @@ import json
 import ipaddress
 from pathlib import Path
 import urllib.request
-from protocol import api_path, validate_response
+from protocol import validate_response
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -24,8 +24,7 @@ def validate_scope(targets, deadline, grant):
         raise ValueError('Target is outside the explicit bench scope')
 
 
-def capture(targets, deadline, output, grant, api_version='1.10'):
-    endpoint = api_path(api_version)
+def capture(targets, deadline, output, grant):
     validate_scope(targets, deadline, grant)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     output.mkdir(parents=True, exist_ok=False)
@@ -41,7 +40,7 @@ def capture(targets, deadline, output, grant, api_version='1.10'):
                 if method == 'fileList':
                     message['params'] = {'pattern': ['*.scn', '*.pl']}
                 body = json.dumps(message, separators=(',', ':')).encode('ascii')
-                req = urllib.request.Request('http://' + host + endpoint, data=body, headers={'Content-Type': 'application/json'})
+                req = urllib.request.Request('http://' + host + '/v1.9/?user=oper', data=body, headers={'Content-Type': 'application/json'})
             with opener.open(req, timeout=3) as response:
                 result = json.loads(response.read(262144))
                 if response.status != 200:
@@ -66,8 +65,7 @@ if __name__ == '__main__':
     parser.add_argument('--deadline', type=lambda s: datetime.fromisoformat(s), required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--grant', type=Path, required=True, help='Local receipt of fresh human permission with started_utc, traffic_stop_utc and target_ips')
-    parser.add_argument('--api-version', choices=['1.9', '1.10'], default='1.10')
     args = parser.parse_args()
     if args.deadline.tzinfo is None:
         parser.error('Deadline must include a timezone')
-    capture(args.target, args.deadline, args.output, json.loads(args.grant.read_text(encoding='utf-8-sig')), args.api_version)
+    capture(args.target, args.deadline, args.output, json.loads(args.grant.read_text(encoding='utf-8-sig')))

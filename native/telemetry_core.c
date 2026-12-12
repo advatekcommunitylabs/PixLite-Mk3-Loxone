@@ -9,12 +9,9 @@
 char *px_json;
 int px_pos, px_len, px_count;
 int px_start[PX_TOKENS], px_end[PX_TOKENS], px_next[PX_TOKENS], px_type[PX_TOKENS];
-int px_ports, px_banks, px_power, px_output_voltage, px_temp_valid;
-int px_temp_min_valid, px_temp_max_valid, px_cpu_valid;
-float px_temp, px_temp_min, px_temp_max, px_cpu, px_volts[PX_BANKS];
-float px_amps[PX_PORTS], px_output_volts[PX_PORTS];
+int px_ports, px_banks, px_power, px_temp_valid;
+float px_temp, px_volts[PX_BANKS];
 int px_bank_valid[PX_BANKS], px_good[PX_PORTS], px_state[PX_PORTS];
-int px_current_valid[PX_PORTS], px_voltage_valid[PX_PORTS];
 
 void px_space() {
     while (px_pos < px_len && (px_json[px_pos]==' ' || px_json[px_pos]=='\r' || px_json[px_pos]=='\n' || px_json[px_pos]=='\t')) px_pos++;
@@ -137,17 +134,6 @@ int px_number(int t, float *value) {
     memcpy(number,px_json+px_start[t],n); number[n]=0; *value=(float)atof(number);
     return *value==*value && *value>=-1.0e30 && *value<=1.0e30;
 }
-int px_milli(int t, float *value) {
-    unsigned int raw=0;
-    int p, digit;
-    if (t<0 || px_type[t]!='N') return 0;
-    for (p=px_start[t];p<px_end[t];p++) {
-        digit=px_json[p]-'0';
-        if (digit<0 || digit>9 || raw>429496729 || (raw==429496729 && digit>5)) return 0;
-        raw=raw*10+digit;
-    }
-    *value=(float)(raw/1000.0); return 1;
-}
 int px_reply(char *text, char *method, int ident) {
     int t;
     if (!px_parse(text)) return -1;
@@ -157,17 +143,13 @@ int px_reply(char *text, char *method, int ident) {
 }
 void px_clear() {
     int i;
-    px_temp=0; px_temp_valid=0; px_temp_min=0; px_temp_min_valid=0;
-    px_temp_max=0; px_temp_max_valid=0; px_cpu=0; px_cpu_valid=0;
+    px_temp=0; px_temp_valid=0;
     for (i=0;i<PX_BANKS;i++) { px_volts[i]=0; px_bank_valid[i]=0; }
-    for (i=0;i<PX_PORTS;i++) {
-        px_good[i]=-1; px_state[i]=-1; px_amps[i]=0; px_output_volts[i]=0;
-        px_current_valid[i]=0; px_voltage_valid[i]=0;
-    }
+    for (i=0;i<PX_PORTS;i++) { px_good[i]=-1; px_state[i]=-1; }
 }
 int px_capabilities(char *text, int ident, char *mac) {
-    int r, d, p, m, ports, banks, voltage;
-    px_ports=0; px_banks=0; px_power=0; px_output_voltage=-1; px_clear();
+    int r, d, p, m, ports, banks;
+    px_ports=0; px_banks=0; px_power=0; px_clear();
     r=px_reply(text,"constantRead",ident);
     d=px_key(px_key(r,"constant"),"dev");
     m=px_key(d,"macAddr");
@@ -176,25 +158,18 @@ int px_capabilities(char *text, int ident, char *mac) {
     banks=px_integer(px_key(d,"pwrBanksIn"),PX_BANKS);
     p=px_key(d,"pwrOut");
     if (ports<1 || banks<0 || p<0 || (px_type[p]!='t' && px_type[p]!='f')) return 0;
-    voltage=px_key(d,"pwrPixVolts");
-    if (voltage>=0) {
-        if (px_type[voltage]!='t' && px_type[voltage]!='f') return 0;
-        px_output_voltage=px_type[voltage]=='t';
-    }
     px_ports=ports; px_banks=banks; px_power=px_type[p]=='t'; return 1;
 }
 int px_statistics(char *text, int ident) {
-    int r, s, d, a, p, i, t; float f;
+    int r, s, d, a, p, i, t, value; float f;
     px_clear(); r=px_reply(text,"statisticRead",ident);
     s=px_key(r,"statistic"); if (s<0 || px_type[s]!='{') return 0;
     d=px_key(s,"dev");
     if (px_number(px_key(px_key(d,"temp"),"current"),&f)) { px_temp=f; px_temp_valid=1; }
-    if (px_number(px_key(px_key(d,"temp"),"min"),&f)) { px_temp_min=f; px_temp_min_valid=1; }
-    if (px_number(px_key(px_key(d,"temp"),"max"),&f)) { px_temp_max=f; px_temp_max_valid=1; }
-    if (px_number(px_key(d,"cpu"),&f) && f>=0 && f<=100) { px_cpu=f; px_cpu_valid=1; }
     a=px_key(d,"bankVolt");
     for (i=0;i<px_banks;i++) {
-        if (px_milli(px_at(a,i),&f)) { px_volts[i]=f; px_bank_valid[i]=1; }
+        value=px_integer(px_at(a,i),2147483647);
+        if (value>=0) { px_volts[i]=(float)(value/1000.0); px_bank_valid[i]=1; }
     }
     p=px_key(s,"pixPwrOuts");
     if (px_power) for (i=0;i<px_ports;i++) {
@@ -205,10 +180,7 @@ int px_statistics(char *text, int ident) {
             if (px_equal(t,"Good")) px_state[i]=0;
             if (px_equal(t,"Inactv")) px_state[i]=1;
             if (px_equal(t,"OvrCur")) px_state[i]=2;
-        }
-        if (px_milli(px_at(px_key(p,"current"),i),&f)) { px_amps[i]=f; px_current_valid[i]=1; }
-        if (px_output_voltage==1) {
-            if (px_milli(px_at(px_key(p,"voltage"),i),&f)) { px_output_volts[i]=f; px_voltage_valid[i]=1; }
+            if (px_equal(t,"FuseBlwn")) px_state[i]=3;
         }
     }
     return 1;

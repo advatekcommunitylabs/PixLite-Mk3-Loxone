@@ -15,13 +15,11 @@ The intended integration runs natively on the Loxone Miniserver, communicating d
 | File | Current state |
 | --- | --- |
 | [Command example](examples/PixLite-SHOWTime-Commands-DRAFT.Loxone) | 42 unwired native HTTP command definitions for scene/playlist recall, transport, Live, Blank, Freeze, Stop, intensity presets, static colours and API reads. |
-| [Telemetry example](examples/PixLite-SHOWTime-Telemetry-DRAFT.Loxone) | Adds a disabled native Program and read-only API 1.10 polling for CPU temperature and usage, bank voltage, output-active/power state, current and supported output voltages. Native execution remains untested. |
+| [Telemetry example](examples/PixLite-SHOWTime-Telemetry-DRAFT.Loxone) | Adds a disabled native Program and read-only HTTP polling command for temperature, bank voltage and separate fuse/protection status. Native execution remains untested. |
 | [Native telemetry details](docs/native-telemetry.md) | Inputs, outputs, validity rules and remaining qualification work. |
 | `native/`, `tools/` and `tests/` | Native source, local project-generation tools and local tests. Python and the compiled test adapters are development tools, not a deployed runtime. |
 
 Both examples target loopback HTTPS by default. Control commands are unwired, and the telemetry enable and commissioned-MAC inputs are disconnected. These files are example projects, not standalone Library template exports or finished operator dashboards.
-
-The default API path is `/v1.10/`. For older controllers, generate a project with `--api-version 1.9`. Output voltage is shown only where the controller advertises measurement support. Missing values stay unavailable, and an inactive output is not labelled as a blown fuse. See the [statistics mapping](docs/native-telemetry.md#api-110-statistics) for fields, units and validity rules.
 
 ## Validation so far
 

@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from protocol import api_path, colour, dashboard_commands, encode, intensity, recall, request, telemetry, validate_response
+from protocol import colour, dashboard_commands, encode, intensity, recall, request, telemetry, validate_response
 
 
 class ProtocolTests(unittest.TestCase):
@@ -56,43 +56,6 @@ class ProtocolTests(unittest.TestCase):
             commands = dashboard_commands(channels=channels)
             self.assertEqual(len(commands), 42)
             for title, body in commands: self.assertEqual(json.loads(encode(body)), body)
-
-    def test_explicit_api_version_paths(self):
-        self.assertEqual(api_path(), '/v1.10/?user=oper')
-        self.assertEqual(api_path('1.9'), '/v1.9/?user=oper')
-        for version in ['1.11', '1.10/other', 'v1.10', True, None]:
-            with self.subTest(version=version), self.assertRaises(ValueError):
-                api_path(version)
-
-    def test_api_1_10_extended_statistics_and_semantics(self):
-        constants = {'dev': {'pwrOut': True, 'pwrPixVolts': True, 'pwrBanksIn': 1, 'pixPorts': 4}}
-        statistics = {'dev': {'temp': {'current': 27.25, 'min': -5.5, 'max': 42.75}, 'cpu': 19.5, 'bankVolt': [24203]},
-                      'pixPwrOuts': {'fuseGood': [True, False, None, True], 'stat': ['Good', 'OvrCur', 'Inactv', 'FuseBlwn'],
-                                    'current': [0, 1234, None, -1], 'voltage': [24203, 0, None, True]}}
-        data = telemetry(constants, statistics)
-        self.assertEqual(data['cpu_temperature_c'], 27.25)
-        self.assertEqual(data['cpu_temperature_min_c'], -5.5)
-        self.assertEqual(data['cpu_temperature_max_c'], 42.75)
-        self.assertEqual(data['cpu_usage_percent'], 19.5)
-        self.assertEqual([p['output_active'] for p in data['fuses']], [True, False, None, True])
-        self.assertEqual([p['status'] for p in data['fuses']], ['Good', 'OvrCur', 'Inactv', None])
-        self.assertEqual([p['current_a'] for p in data['fuses']], [0, 1.234, None, None])
-        self.assertEqual([p['voltage_v'] for p in data['fuses']], [24.203, 0, None, None])
-        for supported in [False, None]:
-            constants['dev']['pwrPixVolts'] = supported
-            self.assertEqual([p['voltage_v'] for p in telemetry(constants, statistics)['fuses']], [None] * 4)
-
-    def test_invalid_optional_statistics_do_not_create_readings(self):
-        constants = {'dev': {'pwrOut': True, 'pwrPixVolts': True, 'pwrBanksIn': 1, 'pixPorts': 2}}
-        statistics = {'dev': {'temp': {'current': True, 'min': None, 'max': float('inf')}, 'cpu': 101, 'bankVolt': [True]},
-                      'pixPwrOuts': {'fuseGood': [1], 'current': [True, 1.5], 'voltage': [-1, 4294967296]}}
-        data = telemetry(constants, statistics)
-        for key in ['cpu_temperature_c', 'cpu_temperature_min_c', 'cpu_temperature_max_c', 'cpu_usage_percent']:
-            self.assertIsNone(data[key])
-        self.assertEqual(data['bank_voltages_v'], [None])
-        self.assertTrue(all(p['current_a'] is None and p['voltage_v'] is None and p['output_active'] is None for p in data['fuses']))
-        statistics.update(dev=[], pixPwrOuts=[])
-        self.assertIsNone(telemetry(constants, statistics)['cpu_temperature_c'])
 
 
 if __name__ == '__main__': unittest.main()

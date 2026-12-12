@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import uuid
-from protocol import api_path, dashboard_commands, encode
+from protocol import dashboard_commands, encode
 
 
 def uid():
@@ -35,7 +35,7 @@ def remove_project_credentials(tree):
                 element.remove(child)
 
 
-def add_telemetry(document, connector, api_version='1.10'):
+def add_telemetry(document, connector):
     repository = Path(__file__).resolve().parents[1]
     source = (repository / 'native/telemetry_core.c').read_text(encoding='utf-8') + '\n'
     driver = (repository / 'native/telemetry_driver.c').read_text(encoding='utf-8')
@@ -44,7 +44,7 @@ def add_telemetry(document, connector, api_version='1.10'):
     source += driver
     command = ET.SubElement(connector, 'C', {'Type': 'VirtualOutCmd', 'IName': 'VQC43', 'V': '178', 'U': uid(),
         'Title': 'Telemetry JSON POST, read-only', 'Nio': '1', 'WF': '16384', 'Analog': 'true', 'NoEmpty': 'true',
-        'CmdOn': api_path(api_version), 'CmdOnHTTP': 'Content-Type: application/json', 'CmdOnPost': '<v>',
+        'CmdOn': '/v1.9/?user=oper', 'CmdOnHTTP': 'Content-Type: application/json', 'CmdOnPost': '<v>',
         'CmdOnMethod': '1', 'CmdAnswer': '/user/pixlite-telemetry.json', 'SourceValHigh': '1', 'DestValHigh': '1', 'Tx': 'true'})
     command_pin = ET.SubElement(command, 'Co', {'K': 'I', 'Nc': '1', 'U': uid()})
     ET.SubElement(command, 'Display', {'Unit': '<v>', 'StateOnly': 'true'})
@@ -66,10 +66,9 @@ def add_telemetry(document, connector, api_version='1.10'):
     ET.SubElement(command_pin, 'In', {'Input': output_pin.get('U')})
 
 
-def build(baseline, output, channels=3, telemetry=False, api_version='1.10'):
+def build(baseline, output, channels=3, telemetry=False):
 
 
-    endpoint = api_path(api_version)
     tree = read_native(baseline)
     document = tree.getroot().find('C')
     populated = any(c.get('Type') in ('VirtualOut', 'VirtualOutCmd') for c in document.iter('C'))
@@ -86,13 +85,13 @@ def build(baseline, output, channels=3, telemetry=False, api_version='1.10'):
                     'Title': 'PixLite Mk3 HTTP(S) experimental', 'WF': '16384', 'Address': 'https://127.0.0.1:4443', 'CloseAfterSend': 'true'})
     for i, (title, message) in enumerate(dashboard_commands(channels=channels), 1):
         command = ET.SubElement(connector, 'C', {'Type': 'VirtualOutCmd', 'IName': f'VQC{i}', 'V': '178', 'U': uid(), 'Title': title,
-                    'Nio': '1', 'WF': '16400', 'CmdOn': endpoint, 'CmdOnHTTP': 'Content-Type: application/json',
+                    'Nio': '1', 'WF': '16400', 'CmdOn': '/v1.9/?user=oper', 'CmdOnHTTP': 'Content-Type: application/json',
                     'CmdOnPost': encode(message), 'CmdOnMethod': '1', 'CmdOff': '', 'CmdOffHTTP': '', 'CmdOffPost': '',
                     'SourceValHigh': '1', 'DestValHigh': '1', 'Tx': 'false'})
         ET.SubElement(command, 'Co', {'K': 'I', 'U': uid()})
         ET.SubElement(command, 'Display', {'Unit': '<v>', 'StateOnly': 'true'})
     if telemetry:
-        add_telemetry(document, connector, api_version)
+        add_telemetry(document, connector)
         document.set('Title', 'PixLite native telemetry experimental')
     tree.getroot().set('NextObj', '47' if telemetry else '43')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +106,6 @@ if __name__ == '__main__':
     parser.add_argument('--baseline', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--channels', type=int, choices=[3, 4, 5], default=3)
-    parser.add_argument('--api-version', choices=['1.9', '1.10'], default='1.10')
     parser.add_argument('--telemetry', action='store_true', help='Include the disabled experimental native polling Program and read-only HTTP link')
     args = parser.parse_args()
-    print('Generated', build(args.baseline, args.output, args.channels, args.telemetry, args.api_version), 'native commands. Runtime validation required; telemetry enable and MAC remain unwired.')
+    print('Generated', build(args.baseline, args.output, args.channels, args.telemetry), 'native commands. Runtime validation required; telemetry enable and MAC remain unwired.')

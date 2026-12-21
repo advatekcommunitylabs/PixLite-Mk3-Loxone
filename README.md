@@ -1,4 +1,4 @@
-# PixLite Mk3 SHOWTime for Loxone
+# PixLite Mk3 for Loxone
 
 **Work in progress to help Advatek Users.**
 

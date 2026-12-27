@@ -1472,9 +1472,9 @@ void px_clear() {
     for (i=0;i&lt;PX_BANKS;i++) { px_volts[i]=0; px_bank_valid[i]=0; }
     for (i=0;i&lt;PX_PORTS;i++) { px_good[i]=-1; px_state[i]=-1; }
 }
-int px_capabilities(char *text, int ident, char *mac) {
-    int r, d, p, m, ports, banks;
-    px_ports=0; px_banks=0; px_power=0; px_clear();
+/* Confirm without changing staged measurements when match_only is set. */
+int px_capability_check(char *text, int ident, char *mac, int match_only) {
+    int r, d, p, m, ports, banks, power;
     r=px_reply(text,&quot;constantRead&quot;,ident);
     d=px_key(px_key(r,&quot;constant&quot;),&quot;dev&quot;);
     m=px_key(d,&quot;macAddr&quot;);
@@ -1483,7 +1483,13 @@ int px_capabilities(char *text, int ident, char *mac) {
     banks=px_integer(px_key(d,&quot;pwrBanksIn&quot;),PX_BANKS);
     p=px_key(d,&quot;pwrOut&quot;);
     if (ports&lt;1 || banks&lt;0 || p&lt;0 || (px_type[p]!='t' &amp;&amp; px_type[p]!='f')) return 0;
-    px_ports=ports; px_banks=banks; px_power=px_type[p]=='t'; return 1;
+    power=px_type[p]=='t';
+    if (match_only) return ports==px_ports &amp;&amp; banks==px_banks &amp;&amp; power==px_power;
+    px_ports=ports; px_banks=banks; px_power=power; return 1;
+}
+int px_capabilities(char *text, int ident, char *mac) {
+    px_ports=0; px_banks=0; px_power=0; px_clear();
+    return px_capability_check(text,ident,mac,0);
 }
 int px_statistics(char *text, int ident) {
     int r, s, d, a, p, i, t, value; float f;
@@ -1520,7 +1526,8 @@ int px_statistics(char *text, int ident) {
 
 char px_file[80]=&quot;/user/pixlite-telemetry.json&quot;;
 char px_buffer[PX_BYTES], px_message[512], px_mac[13], px_info[1024], px_fuses[2048], px_piece[96];
-int px_ident=1, px_pending=0, px_phase=0, px_valid=0, px_enabled=0;
+int px_ident=1, px_pending=0, px_phase=0, px_valid=0, px_enabled=0, px_armed=0, px_seeded=0;
+int px_ids_consumed=0;
 unsigned int px_sent=0, px_received=0, px_last=0, px_ttl=35;
 
 int px_read_file() {
@@ -1539,9 +1546,13 @@ void px_unavailable(char *why) {
     setoutput(11,0); setoutput(12,-1);
     setoutputtext(1,why); setoutputtext(2,&quot;Fuse status unavailable&quot;);
 }
+/* Identity changes require I1 low then high; do not adopt a new device silently. */
+void px_hold(char *why) {
+    px_armed=0; px_pending=0; px_unavailable(why);
+}
 void px_publish() {
     int i, mask=0;
-    setoutput(0,1); setoutput(1,px_temp_valid ? px_temp : -9999); setoutput(2,px_temp_valid);
+    setoutput(1,px_temp_valid ? px_temp : -9999); setoutput(2,px_temp_valid);
     sprintf(px_info,&quot;Temperature: %s&quot;,px_temp_valid ? &quot;&quot; : &quot;unavailable&quot;);
     if (px_temp_valid) { sprintf(px_piece,&quot;%.2f C&quot;,px_temp); strcat(px_info,px_piece); }
     for (i=0;i&lt;PX_BANKS;i++) {
@@ -1567,22 +1578,32 @@ void px_publish() {
         else strcat(px_fuses,&quot;unknown&quot;);
     }
     setoutputtext(1,px_info); setoutputtext(2,px_fuses);
+    setoutput(0,1); /* Publish validity last, after all fields. */
 }
-int px_mac_input() {
+int px_mac_input(int arm) {
     char *s; int i, ok=1;
     s=getinputtext(0);
     if (!s) return 0;
     if (strlen(s)!=12) ok=0;
     if (ok) for (i=0;i&lt;12;i++) if (!((s[i]&gt;='0' &amp;&amp; s[i]&lt;='9') || (s[i]&gt;='A' &amp;&amp; s[i]&lt;='F'))) ok=0;
-    if (ok) { memcpy(px_mac,s,12); px_mac[12]=0; }
+    if (ok &amp;&amp; arm) { memcpy(px_mac,s,12); px_mac[12]=0; }
+    else if (ok) ok=strncmp(px_mac,s,12)==0;
     free(s); return ok;
+}
+/* Do not reuse an ID in a running Program, including across enable edges. */
+int px_advance_id() {
+    if (px_ids_consumed&gt;=16000000) return 0;
+    px_ids_consumed++;
+    px_ident++; if (px_ident&gt;16000000) px_ident=1;
+    return 1;
 }
 void px_send(int phase, unsigned int now) {
     int old=-1;
     if (px_read_file()) old=px_integer(px_key(0,&quot;id&quot;),16000000);
-    px_ident++; if (px_ident&gt;16000000) px_ident=1;
-    if (px_ident==old) { px_ident++; if (px_ident&gt;16000000) px_ident=1; }
-    if (phase==1) sprintf(px_message,&quot;{\&quot;req\&quot;:\&quot;constantRead\&quot;,\&quot;id\&quot;:%d,\&quot;params\&quot;:{\&quot;path\&quot;:[\&quot;dev\&quot;]}}&quot;,px_ident);
+    if (!px_advance_id() || (px_ident==old &amp;&amp; !px_advance_id())) {
+        px_hold(&quot;Request IDs exhausted. Recommission and restart Program.&quot;); return;
+    }
+    if (phase==1 || phase==3) sprintf(px_message,&quot;{\&quot;req\&quot;:\&quot;constantRead\&quot;,\&quot;id\&quot;:%d,\&quot;params\&quot;:{\&quot;path\&quot;:[\&quot;dev\&quot;]}}&quot;,px_ident);
     else sprintf(px_message,&quot;{\&quot;req\&quot;:\&quot;statisticRead\&quot;,\&quot;id\&quot;:%d,\&quot;params\&quot;:{\&quot;path\&quot;:[\&quot;dev.temp.current\&quot;,\&quot;dev.bankVolt\&quot;,\&quot;pixPwrOuts\&quot;]}}&quot;,px_ident);
     px_pending=1; px_phase=phase; px_sent=now;
     setoutputtext(0,px_message);
@@ -1597,18 +1618,24 @@ while (1) {
     if (!(interval&gt;=10 &amp;&amp; interval&lt;=300)) interval=30;
     if (!enabled) {
         if (px_enabled) px_unavailable(&quot;Disabled&quot;);
-        px_enabled=0; px_pending=0; px_last=0;
+        px_enabled=0; px_armed=0; px_pending=0; px_last=0;
     } else if (!px_enabled) {
-        if (!px_mac_input()) px_unavailable(&quot;Commission a 12-digit uppercase MAC before enabling&quot;);
+        px_enabled=1;
+        if (!px_mac_input(1)) px_hold(&quot;Commission a 12-digit uppercase MAC; disable then enable&quot;);
         else {
-            px_ident=(now%4000000)*4;
-            if (px_read_file()) {
-                result=px_integer(px_key(0,&quot;id&quot;),16000000);
-                if (result&gt;=0) px_ident=(result+32)%16000000;
+            if (!px_seeded) {
+                px_ident=(now%4000000)*4;
+                if (px_read_file()) {
+                    result=px_integer(px_key(0,&quot;id&quot;),16000000);
+                    if (result&gt;=0) px_ident=(result+32)%16000000;
+                }
+                px_seeded=1;
             }
-            px_enabled=1; px_unavailable(&quot;Waiting for fresh capabilities&quot;); px_send(1,now);
+            px_armed=1; px_unavailable(&quot;Waiting for fresh capabilities&quot;); px_send(1,now);
         }
-    } else {
+    } else if (px_armed &amp;&amp; !px_mac_input(0)) {
+        px_hold(&quot;Commissioned MAC changed. Disable then enable.&quot;);
+    } else if (px_armed) {
         if ((px_valid &amp;&amp; (now&lt;px_received || now-px_received&gt;px_ttl)) || (px_pending &amp;&amp; now&lt;px_sent)) {
             px_unavailable(&quot;Expired or clock changed&quot;); px_pending=0; px_last=now;
         }
@@ -1621,13 +1648,20 @@ while (1) {
                 px_pending=0;
                 if (px_phase==1) {
                     if (px_capabilities(px_buffer,px_ident,px_mac)) px_send(2,now);
-                    else { px_unavailable(&quot;Capability reply rejected or identity changed&quot;); px_last=now; }
-                } else if (px_statistics(px_buffer,px_ident)) {
-                    px_valid=1; px_received=now; px_last=now; px_ttl=(unsigned int)interval+5; px_publish();
-                } else { px_unavailable(&quot;Telemetry reply rejected&quot;); px_last=now; }
+                    else px_hold(&quot;Capability reply rejected or identity changed. Disable then enable.&quot;);
+                } else if (px_phase==2) {
+                    if (px_statistics(px_buffer,px_ident)) {
+                        px_received=now; px_ttl=(unsigned int)interval+5;
+                        px_send(3,now);
+                    } else { px_unavailable(&quot;Telemetry reply rejected&quot;); px_last=now; }
+                } else {
+                    if (px_capability_check(px_buffer,px_ident,px_mac,1) &amp;&amp; px_mac_input(0)) {
+                        px_valid=1; px_last=now; px_publish();
+                    } else px_hold(&quot;Post-sample identity or capabilities rejected. Disable then enable.&quot;);
+                }
             }
         }
-        if (!px_pending &amp;&amp; (px_last==0 || now&lt;px_last || now-px_last&gt;=interval)) {
+        if (px_armed &amp;&amp; !px_pending &amp;&amp; (px_last==0 || now&lt;px_last || now-px_last&gt;=interval)) {
             px_unavailable(&quot;Waiting for fresh telemetry&quot;); px_send(1,now);
         }
     }

@@ -46,7 +46,7 @@ This repository is for development feedback. Loxone has not endorsed this projec
 
 Run `python -m unittest discover -s tests -v`.
 
-The C decoder and lifecycle tests require host-only adapters. From a Visual Studio developer prompt, create `.local`, then compile `tests\native_core_host.c` and `tests\native_driver_host.c` with `cl /nologo /TC /D_CRT_SECURE_NO_WARNINGS`, using `/Fe:` and `/Fo:` paths inside `.local`. Set `PXL_NATIVE_CORE_EXE` and `PXL_NATIVE_DRIVER_EXE` to the resulting executable paths before running the tests. Without them, the native host tests are explicitly skipped. These executables are never installed on a PixLite or Miniserver.
+The C decoder and lifecycle tests require host-only adapters. From a Visual Studio developer prompt, create `.local`, then compile `tests\native_core_host.c`, `tests\native_driver_host.c` and `tests\native_identity_host.c` with `cl /nologo /TC /D_CRT_SECURE_NO_WARNINGS`, using `/Fe:` and `/Fo:` paths inside `.local`. Set `PXL_NATIVE_CORE_EXE`, `PXL_NATIVE_DRIVER_EXE` and `PXL_NATIVE_IDENTITY_EXE` to the resulting executable paths before running the tests. Without them, the native host tests are explicitly skipped. These executables are never installed on a PixLite or Miniserver.
 
 To generate a project, save a new empty Config project and run `python tools/build_native.py --baseline PATH_TO_EMPTY_PROJECT --output OUTPUT.Loxone --channels 3`. Choose 3, 4 or 5 channels to match the configured colour type. Add `--telemetry` to include the disabled polling Program. The generator requires a genuine empty Config export because the complete Config document schema is not a published integration API.
 

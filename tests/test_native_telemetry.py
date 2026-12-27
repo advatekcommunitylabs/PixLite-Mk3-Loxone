@@ -12,6 +12,7 @@ import unittest
 
 EXE = os.environ.get('PXL_NATIVE_CORE_EXE')
 DRIVER_EXE = os.environ.get('PXL_NATIVE_DRIVER_EXE')
+IDENTITY_EXE = os.environ.get('PXL_NATIVE_IDENTITY_EXE')
 MAC = '000000000001'
 
 
@@ -122,5 +123,14 @@ class NativeLifecycleTests(unittest.TestCase):
         for scenario in range(14):
             with self.subTest(scenario=scenario):
                 result = subprocess.run([DRIVER_EXE, str(scenario)], capture_output=True, text=True, timeout=5)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(json.loads(result.stdout)['passed'], 1)
+
+@unittest.skipUnless(IDENTITY_EXE, 'Set PXL_NATIVE_IDENTITY_EXE to the compiled identity lifecycle adapter')
+class NativeIdentityTests(unittest.TestCase):
+    def test_identity_lifecycle_contract(self):
+        for scenario in range(19):
+            with self.subTest(scenario=scenario):
+                result = subprocess.run([IDENTITY_EXE, str(scenario)], capture_output=True, text=True, timeout=5)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(json.loads(result.stdout)['passed'], 1)

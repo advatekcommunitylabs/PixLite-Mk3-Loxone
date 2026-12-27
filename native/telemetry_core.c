@@ -147,9 +147,9 @@ void px_clear() {
     for (i=0;i<PX_BANKS;i++) { px_volts[i]=0; px_bank_valid[i]=0; }
     for (i=0;i<PX_PORTS;i++) { px_good[i]=-1; px_state[i]=-1; }
 }
-int px_capabilities(char *text, int ident, char *mac) {
-    int r, d, p, m, ports, banks;
-    px_ports=0; px_banks=0; px_power=0; px_clear();
+/* Confirm without changing staged measurements when match_only is set. */
+int px_capability_check(char *text, int ident, char *mac, int match_only) {
+    int r, d, p, m, ports, banks, power;
     r=px_reply(text,"constantRead",ident);
     d=px_key(px_key(r,"constant"),"dev");
     m=px_key(d,"macAddr");
@@ -158,7 +158,13 @@ int px_capabilities(char *text, int ident, char *mac) {
     banks=px_integer(px_key(d,"pwrBanksIn"),PX_BANKS);
     p=px_key(d,"pwrOut");
     if (ports<1 || banks<0 || p<0 || (px_type[p]!='t' && px_type[p]!='f')) return 0;
-    px_ports=ports; px_banks=banks; px_power=px_type[p]=='t'; return 1;
+    power=px_type[p]=='t';
+    if (match_only) return ports==px_ports && banks==px_banks && power==px_power;
+    px_ports=ports; px_banks=banks; px_power=power; return 1;
+}
+int px_capabilities(char *text, int ident, char *mac) {
+    px_ports=0; px_banks=0; px_power=0; px_clear();
+    return px_capability_check(text,ident,mac,0);
 }
 int px_statistics(char *text, int ident) {
     int r, s, d, a, p, i, t, value; float f;
